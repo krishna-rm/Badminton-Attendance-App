@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Coach Attendance
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+
+{% if session.get("user_id") %}
+
+<nav class="navbar">
+
+    <h2>
+        Coach Attendance
+    </h2>
+
+    <div>
+
+        <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}class="current"{% endif %}>
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('students') }}" {% if request.endpoint == 'students' %}class="current"{% endif %}>
+            Students
+        </a>
+
+        <a href="{{ url_for('attendance') }}" {% if request.endpoint == 'attendance' %}class="current"{% endif %}>
+            Attendance
+        </a>
+
+        <a href="{{ url_for('my_attendance') }}" {% if request.endpoint == 'my_attendance' %}class="current"{% endif %}>
+            My Attendance
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+{% endif %}
+
+
+<main class="container">
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+</body>
+
+</html>

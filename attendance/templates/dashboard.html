@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Dashboard</h1>
+
+        <p>
+            {{ today.strftime("%d %B %Y") }}
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <h3>Total Students</h3>
+
+        <div class="stat-number">
+            {{ total_students }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card present">
+
+        <h3>Present Today</h3>
+
+        <div class="stat-number">
+            {{ present_today }}
+        </div>
+
+    </div>
+
+
+    <div class="stat-card absent">
+
+        <h3>Absent Today</h3>
+
+        <div class="stat-number">
+            {{ absent_today }}
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-actions">
+
+    <a
+        href="{{ url_for('attendance') }}"
+        class="btn primary"
+    >
+        Mark Attendance
+    </a>
+
+
+    <a
+        href="{{ url_for('students') }}"
+        class="btn secondary"
+    >
+        Manage Students
+    </a>
+
+
+    <a
+        href="{{ url_for('my_attendance') }}"
+        class="btn secondary"
+    >
+        My Attendance
+    </a>
+
+</div>
+
+
+<div class="export-card">
+
+    <h2>Monthly Attendance Report</h2>
+
+    <form
+        action="{{ url_for('export_attendance_pdf') }}"
+        method="GET"
+    >
+
+        <select name="month" aria-label="Month">
+            {% for value, label in months %}
+                <option value="{{ value }}" {% if loop.index == 2 %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn primary">
+            Download PDF
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

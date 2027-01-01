@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Mark Attendance</h1>
+
+        <p>
+            Select the date, session and batch.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+
+<!-- FILTER -->
+
+<div class="filter-card">
+
+    <form
+        method="GET"
+        action="{{ url_for('attendance') }}"
+    >
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ selected_date.isoformat() }}"
+                    required
+                >
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Session
+                </label>
+
+                <select name="session">
+
+                    <option value="1" {% if selected_session == 1 %}selected{% endif %}>
+                        Session 1
+                    </option>
+
+                    <option value="2" {% if selected_session == 2 %}selected{% endif %}>
+                        Session 2
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>
+                    Batch
+                </label>
+
+                <select name="batch">
+
+                    <option value="">
+                        All Batches
+                    </option>
+
+                    {% for batch in batches %}
+
+                        <option
+                            value="{{ batch }}"
+                            {% if batch == selected_batch %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ batch }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn secondary"
+        >
+            Load Students
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- ATTENDANCE -->
+
+<div class="attendance-card">
+
+    <form method="POST">
+
+        <input
+            type="hidden"
+            name="attendance_date"
+            value="{{ selected_date.isoformat() }}"
+        >
+
+        <input
+            type="hidden"
+            name="batch"
+            value="{{ selected_batch }}"
+        >
+
+        <input
+            type="hidden"
+            name="session"
+            value="{{ selected_session }}"
+        >
+
+
+        {% if students %}
+
+            <button
+                type="button"
+                class="btn secondary"
+                onclick="document.querySelectorAll('input[value=Present]').forEach(r => r.checked = true)"
+            >
+                Mark all present
+            </button>
+
+            {% for student in students %}
+
+                <div class="student-attendance">
+
+                    <div class="student-info">
+
+                        <strong>
+                            {{ student.name }}
+                        </strong>
+
+                        <span>
+                            {{ student.batch }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="attendance-buttons">
+
+                        <label class="attendance-option present-option">
+
+                            <input
+                                type="radio"
+                                name="status_{{ student.id }}"
+                                value="Present"
+
+                                {% if attendance_data.get(student.id) == "Present" %}
+                                    checked
+                                {% endif %}
+                            >
+
+                            <span>
+                                Present
+                            </span>
+
+                        </label>
+
+
+                        <label class="attendance-option absent-option">
+
+                            <input
+                                type="radio"
+                                name="status_{{ student.id }}"
+                                value="Absent"
+
+                                {% if attendance_data.get(student.id) == "Absent" %}
+                                    checked
+                                {% endif %}
+                            >
+
+                            <span>
+                                Absent
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+            <button
+                type="submit"
+                class="btn primary save-attendance"
+            >
+                Save Attendance
+            </button>
+
+        {% else %}
+
+            <p>
+                No active students found.
+            </p>
+
+        {% endif %}
+
+    </form>
+
+</div>
+
+{% endblock %}
